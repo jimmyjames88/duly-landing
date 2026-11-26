@@ -15,7 +15,7 @@ function getLink(value: string | undefined, name: string) {
 
 const demoUrl = getLink(PUBLIC_DEMO_URL, 'PUBLIC_DEMO_URL');
 const downloadUrl = getLink(PUBLIC_WINDOWS_DOWNLOAD_URL, 'PUBLIC_WINDOWS_DOWNLOAD_URL');
-const logo = `${import.meta.env.BASE_URL}duly-logo.png`;
+const logo = `${import.meta.env.BASE_URL}duly-logo-beige-transparent.png`;
 const icon = `${import.meta.env.BASE_URL}duly-icon.png`;
 const description = 'Create invoices, record payments, and send receipts with Duly. No account needed; your records stay on your device.';
 
@@ -49,7 +49,7 @@ const features = [
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content={description} />
-    <meta name="theme-color" content="#fcf7ed" />
+    <meta name="theme-color" content="#933549" />
     <meta property="og:type" content="website" />
     <meta property="og:title" content="Duly — Invoices, minus the fuss" />
     <meta property="og:description" content={description} />
@@ -57,19 +57,10 @@ const features = [
     <title>Duly — Invoices, minus the fuss</title>
   </head>
   <body>
-    <header class="site-header wrap">
-      <a class="brand" href="#top">
-        <img src={logo} alt="Duly" width="1263" height="440" />
-      </a>
-      <nav aria-label="Main navigation">
-        <a href="#features">Features</a>
-        <a class="nav-cta" href="#get-duly">Get Duly <span aria-hidden="true">↗</span></a>
-      </nav>
-    </header>
-
     <main id="top">
       <section class="hero wrap" aria-labelledby="hero-title">
         <div class="hero-copy">
+          <img class="hero-logo" src={logo} alt="Duly" width="1196" height="416" />
           <p class="eyebrow"><span class="dot"></span> The invoice &amp; receipt app</p>
           <h1 id="hero-title">Invoices,<br /> <em>minus the fuss.</em></h1>
           <p class="intro">Make invoices, keep track of payments, and send receipts. Duly keeps your paperwork on your device, not in an account.</p>
@@ -91,22 +82,6 @@ const features = [
           </div>
         </div>
 
-        <div class="artwork" aria-hidden="true">
-          <span class="art-label">THE DULY DESK</span>
-          <div class="invoice">
-            <div class="invoice-heading">
-              <span class="invoice-name">Invoice</span>
-              <span class="invoice-number">NO. 0042</span>
-            </div>
-            <div class="invoice-party"><small>BILL TO</small>Northline Studio</div>
-            <div class="invoice-row invoice-row-label"><span>DESCRIPTION</span><span>AMOUNT</span></div>
-            <div class="invoice-row"><span>Design services</span><span>$450.00</span></div>
-            <div class="invoice-row"><span>Project expenses</span><span>$50.00</span></div>
-            <div class="invoice-total"><span>TOTAL · CAD</span><strong>$500.00</strong></div>
-          </div>
-          <span class="paid"><span>✓</span> Payment recorded</span>
-          <span class="art-caption">01 / SAMPLE INVOICE</span>
-        </div>
       </section>
 
       <section class="features" id="features" aria-labelledby="features-title">
@@ -129,8 +104,8 @@ const features = [
     </main>
 
     <footer class="footer wrap">
-      <a class="brand" href="#top"><img src={logo} alt="Duly" width="1263" height="440" /></a>
       <p>Invoices and receipts for independent work.</p>
+      <a href="#top">Back to top ↑</a>
     </footer>
   </body>
 </html>
