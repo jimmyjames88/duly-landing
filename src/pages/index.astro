@@ -1,0 +1,136 @@
+---
+import { PUBLIC_DEMO_URL, PUBLIC_WINDOWS_DOWNLOAD_URL } from 'astro:env/client';
+import '../styles/landing.css';
+
+function getLink(value: string | undefined, name: string) {
+  const href = value?.trim();
+  if (!href) return undefined;
+
+  if (!/^(https?:\/\/[^/\s\\]|\/(?![/\\]))/i.test(href) || /[\s\\]/.test(href) || !URL.canParse(href, 'https://example.com')) {
+    throw new Error(`${name} must be an HTTP(S) URL or a root-relative path.`);
+  }
+
+  return href;
+}
+
+const demoUrl = getLink(PUBLIC_DEMO_URL, 'PUBLIC_DEMO_URL');
+const downloadUrl = getLink(PUBLIC_WINDOWS_DOWNLOAD_URL, 'PUBLIC_WINDOWS_DOWNLOAD_URL');
+const logo = `${import.meta.env.BASE_URL}duly-logo.png`;
+const icon = `${import.meta.env.BASE_URL}duly-icon.png`;
+const description = 'Create invoices, record payments, and send receipts with Duly. No account needed; your records stay on your device.';
+
+const features = [
+  {
+    title: 'Make it yours',
+    description: 'Create CAD invoices with line items, expenses, and taxes. Save your logo and business details so you don’t have to enter them every time.',
+    icon: 'M6 3h8l4 4v14H6z M14 3v5h5 M9 12h6 M9 16h6',
+  },
+  {
+    title: 'Know what’s paid',
+    description: 'Record full or partial payments, see what’s still owed, and issue a receipt for each payment.',
+    icon: 'M6 3h12v18l-3-2-3 2-3-2-3 2z M9 11l2 2 4-4',
+  },
+  {
+    title: 'Print or save a PDF',
+    description: 'Preview invoices and receipts before printing, or save a PDF when your print dialog supports it.',
+    icon: 'M7 8V3h10v5 M7 17H4V8h16v9h-3 M7 14h10v7H7z M7 11h1',
+  },
+  {
+    title: 'Keep your records local',
+    description: 'No login or cloud sync. Export a JSON backup to keep a copy of your records or move them to another device.',
+    icon: 'M5 10h14v11H5z M8 10V7a4 4 0 0 1 8 0v3 M12 14v3',
+  },
+];
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#fcf7ed" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Duly — Invoices, minus the fuss" />
+    <meta property="og:description" content={description} />
+    <link rel="icon" type="image/png" href={icon} />
+    <title>Duly — Invoices, minus the fuss</title>
+  </head>
+  <body>
+    <header class="site-header wrap">
+      <a class="brand" href="#top">
+        <img src={logo} alt="Duly" width="1263" height="440" />
+      </a>
+      <nav aria-label="Main navigation">
+        <a href="#features">Features</a>
+        <a class="nav-cta" href="#get-duly">Get Duly <span aria-hidden="true">↗</span></a>
+      </nav>
+    </header>
+
+    <main id="top">
+      <section class="hero wrap" aria-labelledby="hero-title">
+        <div class="hero-copy">
+          <p class="eyebrow"><span class="dot"></span> The invoice &amp; receipt app</p>
+          <h1 id="hero-title">Invoices,<br /> <em>minus the fuss.</em></h1>
+          <p class="intro">Make invoices, keep track of payments, and send receipts. Duly keeps your paperwork on your device, not in an account.</p>
+
+          <div class="actions" id="get-duly">
+            <div class="action">
+              <a class="button button-primary" href={demoUrl} aria-disabled={!demoUrl ? 'true' : undefined} role={!demoUrl ? 'link' : undefined} aria-describedby="demo-note">
+                Try the demo <span aria-hidden="true">↗</span>
+              </a>
+              <span class="action-note" id="demo-note">{demoUrl ? 'Opens in your browser' : 'Browser demo · Coming soon'}</span>
+            </div>
+            <div class="action">
+              <a class="button button-secondary" href={downloadUrl} aria-disabled={!downloadUrl ? 'true' : undefined} role={!downloadUrl ? 'link' : undefined} aria-describedby="download-note">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" width="17" height="17" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5" /></svg>
+                Download for Windows
+              </a>
+              <span class="action-note" id="download-note">{downloadUrl ? 'Windows installer (.exe)' : 'Windows installer · Coming soon'}</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="artwork" aria-hidden="true">
+          <span class="art-label">THE DULY DESK</span>
+          <div class="invoice">
+            <div class="invoice-heading">
+              <span class="invoice-name">Invoice</span>
+              <span class="invoice-number">NO. 0042</span>
+            </div>
+            <div class="invoice-party"><small>BILL TO</small>Northline Studio</div>
+            <div class="invoice-row invoice-row-label"><span>DESCRIPTION</span><span>AMOUNT</span></div>
+            <div class="invoice-row"><span>Design services</span><span>$450.00</span></div>
+            <div class="invoice-row"><span>Project expenses</span><span>$50.00</span></div>
+            <div class="invoice-total"><span>TOTAL · CAD</span><strong>$500.00</strong></div>
+          </div>
+          <span class="paid"><span>✓</span> Payment recorded</span>
+          <span class="art-caption">01 / SAMPLE INVOICE</span>
+        </div>
+      </section>
+
+      <section class="features" id="features" aria-labelledby="features-title">
+        <div class="wrap">
+          <p class="eyebrow"><span class="dot"></span> What Duly does</p>
+          <h2 id="features-title">From invoice to receipt.</h2>
+          <ul class="feature-grid">
+            {features.map(({ title, description, icon }) => (
+              <li class="feature">
+                <div class="feature-icon">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" width="23" height="23" aria-hidden="true"><path d={icon} /></svg>
+                </div>
+                <h3>{title}</h3>
+                <p>{description}</p>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer wrap">
+      <a class="brand" href="#top"><img src={logo} alt="Duly" width="1263" height="440" /></a>
+      <p>Invoices and receipts for independent work.</p>
+    </footer>
+  </body>
+</html>
