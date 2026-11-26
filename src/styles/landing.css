@@ -39,6 +39,7 @@ a:focus-visible { outline: 2px solid var(--text); outline-offset: 5px; }
 .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--text); }
 h1 { margin-block: 18px 22px; font: 400 clamp(3.55rem, 6.3vw, 6.2rem)/.99 var(--display); letter-spacing: -.075em; }
 .intro { max-width: 46ch; font-size: clamp(1.05rem, 1.65vw, 1.23rem); line-height: 1.65; }
+.release { margin-top: 20px; font-size: .9rem; font-weight: 700; }
 .actions { display: flex; justify-content: center; flex-wrap: wrap; gap: 16px; margin-top: 30px; scroll-margin-top: 24px; }
 .action { display: grid; align-content: start; gap: 7px; }
 
@@ -58,7 +59,6 @@ h1 { margin-block: 18px 22px; font: 400 clamp(3.55rem, 6.3vw, 6.2rem)/.99 var(--
 .button-primary { background: var(--text); color: var(--background); }
 .button-primary[href]:hover { background: #fff8e9; }
 .button-secondary[href]:hover { background: #fbeccd1a; }
-.button[aria-disabled='true'] { cursor: default; }
 .action-note { font-size: .75rem; line-height: 1.5; }
 
 .features { padding-block: clamp(50px, 6vw, 80px); border-block: 1px solid var(--line); background: #7d2c3e; }
@@ -70,6 +70,8 @@ h2 { margin-block: 10px 32px; text-align: center; font: 400 clamp(2.15rem, 4vw, 
 .feature h3 { margin-block: 14px 7px; font: bold 1.15rem/1.2 var(--display); letter-spacing: -.02em; }
 .feature p { font-size: .88rem; line-height: 1.58; }
 .footer { display: flex; justify-content: space-between; align-items: center; gap: 16px; min-height: 83px; font-size: .8rem; }
+.footer-credit { margin-top: 5px; }
+.footer-credit a { text-decoration: underline; }
 .footer a:hover { text-decoration: underline; }
 
 @media (max-width: 850px) {

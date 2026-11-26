@@ -13,31 +13,31 @@ function getLink(value: string | undefined, name: string) {
   return href;
 }
 
-const demoUrl = getLink(PUBLIC_DEMO_URL, 'PUBLIC_DEMO_URL');
-const downloadUrl = getLink(PUBLIC_WINDOWS_DOWNLOAD_URL, 'PUBLIC_WINDOWS_DOWNLOAD_URL');
+const demoUrl = getLink(PUBLIC_DEMO_URL, 'PUBLIC_DEMO_URL') ?? 'https://dulydemo.vercel.app';
+const downloadUrl = getLink(PUBLIC_WINDOWS_DOWNLOAD_URL, 'PUBLIC_WINDOWS_DOWNLOAD_URL') ?? `${import.meta.env.BASE_URL}Duly_0.1.0_x64-setup.exe`;
 const logo = `${import.meta.env.BASE_URL}duly-logo-beige-transparent.png`;
 const icon = `${import.meta.env.BASE_URL}duly-icon.png`;
-const description = 'Create invoices, record payments, and send receipts with Duly. No account needed; your records stay on your device.';
+const description = 'Create invoices, record payments, and send receipts for free with Duly. No account needed; your records stay on your device.';
 
 const features = [
   {
     title: 'Make it yours',
-    description: 'Create CAD invoices with line items, expenses, and taxes. Save your logo and business details so you don’t have to enter them every time.',
+    description: 'Add line items, expenses, and taxes. Save your logo and business details once, because you have better things to do than type them again.',
     icon: 'M6 3h8l4 4v14H6z M14 3v5h5 M9 12h6 M9 16h6',
   },
   {
     title: 'Know what’s paid',
-    description: 'Record full or partial payments, see what’s still owed, and issue a receipt for each payment.',
+    description: 'Record full or partial payments, see what’s still owed, and issue a receipt for each payment. No detective work required.',
     icon: 'M6 3h12v18l-3-2-3 2-3-2-3 2z M9 11l2 2 4-4',
   },
   {
     title: 'Print or save a PDF',
-    description: 'Preview invoices and receipts before printing, or save a PDF when your print dialog supports it.',
+    description: 'Give invoices and receipts a look before printing, or save a PDF when your print dialog supports it. Paper is optional.',
     icon: 'M7 8V3h10v5 M7 17H4V8h16v9h-3 M7 14h10v7H7z M7 11h1',
   },
   {
     title: 'Keep your records local',
-    description: 'No login or cloud sync. Export a JSON backup to keep a copy of your records or move them to another device.',
+    description: 'SQLite keeps your records local: no login, no cloud sync, and no SaaS infrastructure for me to babysit. Export a JSON backup to keep a copy or move to another device.',
     icon: 'M5 10h14v11H5z M8 10V7a4 4 0 0 1 8 0v3 M12 14v3',
   },
 ];
@@ -63,21 +63,22 @@ const features = [
           <img class="hero-logo" src={logo} alt="Duly" width="1196" height="416" />
           <p class="eyebrow"><span class="dot"></span> The invoice &amp; receipt app</p>
           <h1 id="hero-title">Invoices,<br /> <em>minus the fuss.</em></h1>
-          <p class="intro">Make invoices, keep track of payments, and send receipts. Duly keeps your paperwork on your device, not in an account.</p>
+          <p class="intro">Make invoices, track payments, and send receipts. Less paperwork wrangling, more getting on with your day.</p>
+          <p class="release">Free to use <span aria-hidden="true">·</span> Version 0.1.0</p>
 
           <div class="actions" id="get-duly">
             <div class="action">
-              <a class="button button-primary" href={demoUrl} aria-disabled={!demoUrl ? 'true' : undefined} role={!demoUrl ? 'link' : undefined} aria-describedby="demo-note">
+              <a class="button button-primary" href={demoUrl} aria-describedby="demo-note">
                 Try the demo <span aria-hidden="true">↗</span>
               </a>
-              <span class="action-note" id="demo-note">{demoUrl ? 'Opens in your browser' : 'Browser demo · Coming soon'}</span>
+              <span class="action-note" id="demo-note">Opens in your browser</span>
             </div>
             <div class="action">
-              <a class="button button-secondary" href={downloadUrl} aria-disabled={!downloadUrl ? 'true' : undefined} role={!downloadUrl ? 'link' : undefined} aria-describedby="download-note">
+              <a class="button button-secondary" href={downloadUrl} download aria-describedby="download-note">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" width="17" height="17" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5" /></svg>
                 Download for Windows
               </a>
-              <span class="action-note" id="download-note">{downloadUrl ? 'Windows installer (.exe)' : 'Windows installer · Coming soon'}</span>
+              <span class="action-note" id="download-note">Windows x64 installer (.exe)</span>
             </div>
           </div>
         </div>
@@ -86,7 +87,7 @@ const features = [
 
       <section class="features" id="features" aria-labelledby="features-title">
         <div class="wrap">
-          <p class="eyebrow"><span class="dot"></span> What Duly does</p>
+          <p class="eyebrow"><span class="dot"></span> Duly does do dues</p>
           <h2 id="features-title">From invoice to receipt.</h2>
           <ul class="feature-grid">
             {features.map(({ title, description, icon }) => (
@@ -104,7 +105,10 @@ const features = [
     </main>
 
     <footer class="footer wrap">
-      <p>Invoices and receipts for independent work.</p>
+      <div>
+        <p>Invoices and receipts for independent work.</p>
+        <p class="footer-credit">Made by <a href="https://james-allen.ca">James Allen</a>.</p>
+      </div>
       <a href="#top">Back to top ↑</a>
     </footer>
   </body>
